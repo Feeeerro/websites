@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prodotto | Ivana Martino Parrucchieri & Boutique</title>
+  <meta name="description" content="Acquista online e ritira gratis in negozio a Chieti.">
+  <meta name="theme-color" content="#6b1f2a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-world="home">
+<script src="assets/js/data.js"></script>
+<script>
+  const PROD = PRODUCTS.find(p => p.id === new URLSearchParams(location.search).get("id"));
+  if (PROD) document.body.dataset.world = PROD.dept === "capelli" ? "salone" : "boutique";
+</script>
+<main id="main">
+  <div class="container" id="view" style="padding-top:clamp(28px,4vw,48px)"></div>
+  <section class="section" id="related-sec" aria-labelledby="rel-h" hidden>
+    <div class="container">
+      <div class="head-row"><h2 id="rel-h">Potrebbe piacerti anche</h2></div>
+      <div class="grid-4" id="related"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const view = $("#view");
+  if (!PROD) {
+    view.innerHTML = `<div class="empty-state"><h1 style="font-size:2rem">Prodotto non trovato</h1><p>Il prodotto che cerchi non è più disponibile.</p><a class="btn btn-primary" href="shop.html">Torna allo shop</a></div>`;
+  } else {
+    const p = PROD, deptName = p.dept === "capelli" ? "Capelli" : "Boutique";
+    document.title = `${p.name} | ${SITE.name}`;
+    $('meta[name="description"]').content = `${p.name}: ${p.desc} Ritiro gratuito in negozio a Chieti.`;
+    const ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, image: img(p.img, 900), category: p.cat,
+      offers: { "@type": "Offer", price: p.price, priceCurrency: "EUR", availability: "https://schema.org/InStock" } });
+    document.head.append(ld);
+
+    view.innerHTML = `
+      <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="shop.html?reparto=${p.dept}">Shop ${deptName}</a><span aria-hidden="true">/</span><a href="shop.html?reparto=${p.dept}&cat=${encodeURIComponent(p.cat)}">${p.cat}</a></nav>
+      <div class="pdp">
+        <div class="photo"><img src="${img(p.img, 1000)}" alt="${esc(p.name)}" width="1000" height="1100"></div>
+        <div>
+          <span class="eyebrow">${p.cat}</span>
+          <h1>${esc(p.name)}</h1>
+          <div class="price">${euro(p.price)}</div>
+          <p class="desc">${esc(p.desc)}</p>
+          ${p.sizes ? `<div class="field"><fieldset class="sizes" id="sizes"><legend style="font-size:.86rem;font-weight:600;margin-bottom:8px">Taglia <span class="req" aria-hidden="true">*</span></legend>
+            ${p.sizes.map(s => `<label><input type="radio" name="size" value="${s}"><span>${s}</span></label>`).join("")}</fieldset>
+            <span class="err" id="size-err" role="alert"></span></div>` : ""}
+          <div class="buy-row">
+            <div class="qty" role="group" aria-label="Quantità"><button type="button" id="q-minus" aria-label="Diminuisci quantità">−</button><output id="q" aria-live="polite">1</output><button type="button" id="q-plus" aria-label="Aumenta quantità">+</button></div>
+            <button class="btn btn-primary" id="add">${icon("bag")} Aggiungi al carrello</button>
+          </div>
+          <ul class="perks">
+            <li>${icon("store")} Ritiro gratuito in negozio, Viale Abruzzo 55 a Chieti</li>
+            <li>${icon("card")} Pagamento sicuro con carta o PayPal</li>
+            <li>${icon("check")} ${p.sizes ? "Puoi provare il capo al momento del ritiro" : "Consigli d'uso personalizzati in salone"}</li>
+          </ul>
+        </div>
+      </div>`;
+    let qty = 1;
+    const setQ = n => { qty = Math.min(9, Math.max(1, n)); $("#q").textContent = qty; };
+    $("#q-minus").onclick = () => setQ(qty - 1);
+    $("#q-plus").onclick = () => setQ(qty + 1);
+    $("#add").onclick = () => {
+      let size = null;
+      if (p.sizes) {
+        size = $('input[name="size"]:checked')?.value || null;
+        if (!size) { $("#size-err").textContent = "Scegli una taglia per continuare."; $('input[name="size"]').focus(); return; }
+        $("#size-err").textContent = "";
+      }
+      Cart.add(p.id, size, qty);
+    };
+    const rel = PRODUCTS.filter(x => x.dept === p.dept && x.id !== p.id).sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
+    $("#related").innerHTML = rel.map(productCard).join("");
+    $("#related-sec").hidden = false;
+  }
+</script>
+</body>
+</html>

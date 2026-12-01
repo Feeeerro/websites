@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263d30">
+  <link rel="icon" href="assets/img/logo-verde.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter+Tight:ital,wght@0,500;0,600;0,700;1,500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Chi siamo — Blari</title>
+  <meta name="description" content="Blari nasce in spogliatoio: borse disegnate da un calciatore in attività e provate con la sua squadra. Funzione da spogliatoio, design da città.">
+</head>
+<body class="has-dark-hero">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="Blari, vai alla home"><img class="logo__dark" src="assets/img/logo-verde.png" alt="Blari" width="657" height="296"><img class="logo__light" src="assets/img/logo-bianco.png" alt="" width="657" height="296"></a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html">Home</a>
+        <a href="chi-siamo.html" aria-current="page">Chi siamo</a>
+        <a href="collezione.html">Collezione</a>
+        <a href="contatti.html">Contatti</a>
+      </nav>
+      <div class="header__actions">
+        <a class="icon-btn" href="#" aria-label="Blari su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+        <a class="icon-btn" data-wa aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+        <a class="btn btn--green btn--small" href="zaino-trasferta.html" data-preorder="Zaino Trasferta">Prenota <span class="btn__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__top">
+      <img src="assets/img/logo-bianco.png" alt="Blari" width="657" height="296" style="height:40px;width:auto">
+      <button class="icon-btn menu-close" type="button" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav aria-label="Navigazione mobile">
+      <a href="index.html">Home</a>
+      <a href="chi-siamo.html" aria-current="page">Chi siamo</a>
+      <a href="collezione.html">Collezione</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--light btn--block" href="zaino-trasferta.html" data-preorder="Zaino Trasferta">Prenota in anteprima <span class="btn__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+      <a class="btn btn--ghost btn--block" style="color:#fff" data-wa>Scrivici su WhatsApp</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero page-hero--photo" aria-labelledby="page-title">
+      <img src="assets/img/stock/calcio-notte.webp" alt="" fetchpriority="high">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Sei qui"><li><a href="index.html">Home</a></li><li aria-current="page">Chi siamo</li></ol>
+        <h1 id="page-title">La borsa di chi gioca.</h1>
+        <p>Dentro e fuori dallo spogliatoio. Blari nasce da una domanda semplice: perché dopo l'allenamento dobbiamo scegliere tra una borsa che regge il campo e una che si può portare in città?</p>
+      </div>
+    </section>
+
+    <!-- ===== La storia ===== -->
+    <section class="section" aria-labelledby="story-title">
+      <div class="container story">
+        <div class="story__media" data-reveal><img src="assets/img/stock/calciatore.webp" alt="Foto segnaposto: il founder in campo" loading="lazy"></div>
+        <div class="story__text" data-reveal style="--d:80ms">
+          <span class="eyebrow">La nostra storia</span>
+          <h2 id="story-title">Ho cambiato più borsoni che allenatori</h2>
+          <p>Sono Roberto, gioco in <i class="ph">[categoria]</i> da <i class="ph">[anni]</i> anni. Vado all'allenamento dritto dal lavoro, e la mia borsa passa la giornata in ufficio, in macchina e la sera in spogliatoio.</p>
+          <p>Per anni ho usato il borsone della società, poi quello in offerta, poi lo zaino da palestra. Nessuno andava bene ovunque. Così ho disegnato Blari con <i class="ph">[nome socio]</i> e l'ho provata con la mia squadra, partita dopo partita.</p>
+          <p>Niente stemmi, niente loghi giganti, niente promesse da campioni. Solo borse che usiamo noi, in spogliatoio e fuori.</p>
+          <p class="sign">Roberto</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== I tre pilastri ===== -->
+    <section class="section" style="padding-top:0" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">In cosa crediamo</span>
+            <h2 id="pillars-title" style="margin-top:12px">Tre regole, sempre</h2>
+          </div>
+        </div>
+        <div class="pillars">
+          <article class="pillar" data-reveal>
+            <span class="pillar__num">01</span>
+            <h3>Funzione da spogliatoio</h3>
+            <p>Sporco separato dal pulito, fondo che regge il campo bagnato. Quello che una borsa da palestra non fa.</p>
+          </article>
+          <article class="pillar" data-reveal style="--d:80ms">
+            <span class="pillar__num">02</span>
+            <h3>Design da città</h3>
+            <p>Colori sobri, forme pulite, niente loghi enormi. Una borsa che si riconosce anche al bar.</p>
+          </article>
+          <article class="pillar" data-reveal style="--d:160ms">
+            <span class="pillar__num">03</span>
+            <h3>Fatta da chi gioca</h3>
+            <p>Ogni borsa passa dal nostro spogliatoio prima di arrivare a te. Se non regge una stagione con noi, non esce.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Come nasce ===== -->
+    <section class="section" style="padding-top:0" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Come nasce una borsa Blari</span>
+            <h2 id="steps-title" style="margin-top:12px">Dal disegno allo spogliatoio</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step" data-reveal><h3>Disegno</h3><p>Partiamo da cosa manca nella borsa che usiamo oggi: vano scarpe, fondo, tasca per il portatile.</p></div>
+          <div class="step" data-reveal style="--d:60ms"><h3>Prova in spogliatoio</h3><p>I campioni girano tra i compagni di squadra. Ci dicono cosa funziona e cosa no, senza filtri.</p></div>
+          <div class="step" data-reveal style="--d:120ms"><h3>Produzione</h3><p>Solo dopo il test. Partiamo con i pre-ordini per produrre il giusto, senza sprechi.</p></div>
+          <div class="step" data-reveal style="--d:180ms"><h3>Personalizzazione</h3><p>Nome, iniziali o numero di maglia. La tua borsa, non quella che ti passa la società.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cosa non facciamo ===== -->
+    <section class="section" style="padding-top:0" aria-labelledby="not-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Promesse da compagno</span>
+            <h2 id="not-title" style="margin-top:12px">Cosa non troverai da noi</h2>
+          </div>
+        </div>
+        <div class="not-list">
+          <div class="not-item" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><strong>Stemmi e loghi giganti</strong><span>L'identità calcio la costruiamo con i nostri codici, non con quelli dei club.</span></div></div>
+          <div class="not-item" data-reveal style="--d:60ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><strong>Parole vuote</strong><span>Una funzione per frase, con il dettaglio che la prova. Niente superlativi.</span></div></div>
+          <div class="not-item" data-reveal style="--d:120ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><strong>Prezzi da boutique</strong><span>Tutta la gamma sta sotto i 150 €, kit personalizzato compreso.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Squadre ===== -->
+    <section class="section" style="padding-top:0" aria-labelledby="teams-title">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <div>
+            <span class="eyebrow" style="color:var(--lime)">Per le squadre</span>
+            <h2 id="teams-title" style="margin-top:12px">Vestiamo anche il tuo spogliatoio</h2>
+            <p>Kit coordinati per tutta la rosa, con nome e numero di ogni giocatore. Listino dedicato da 15 kit in su.</p>
+            <a class="btn btn--light" href="contatti.html">Parliamone <span class="btn__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+          </div>
+          <div class="cta-banner__media" aria-hidden="true">
+            <img src="assets/img/zaino-nero.png" alt="" loading="lazy">
+            <img src="assets/img/zaino-verde.png" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="section" style="padding-top:0" aria-labelledby="news-title">
+      <div class="container">
+        <div class="newsletter" data-reveal>
+          <div class="newsletter__body">
+            <span class="eyebrow">Newsletter</span>
+            <h2 id="news-title" style="margin-top:12px">Entra in squadra</h2>
+            <p>Uscite, pre-ordini e novità in anteprima. Poche email, solo quando c'è qualcosa da dire.</p>
+            <form class="inline-form" data-newsletter novalidate>
+              <label class="sr-only" for="nl-email">La tua email</label>
+              <input id="nl-email" type="email" name="email" placeholder="La tua email" autocomplete="email" required>
+              <button class="btn btn--green" type="submit">Iscriviti <span class="btn__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+            </form>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="newsletter__media"><img src="assets/img/stock/amici.webp" alt="Gruppo di amici abbracciati al tramonto" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ===== Footer ===== -->
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="assets/img/logo-bianco.png" alt="Blari" width="657" height="296" loading="lazy">
+          <p>Borse per chi gioca, dentro e fuori dallo spogliatoio.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3c.4 2.4 2.1 4 4.6 4.3v3.1c-1.7 0-3.3-.5-4.6-1.4V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 11.8 15V3Z"/></svg></a>
+            <a data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Esplora</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="chi-siamo.html">Chi siamo</a></li>
+            <li><a href="collezione.html">Collezione</a></li>
+            <li><a href="zaino-trasferta.html#personalizza">Personalizza</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contatti</h3>
+          <ul class="footer__contact">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a data-mail data-mail-text>info@blari.it</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><a data-wa>Scrivici su WhatsApp</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Abruzzo, Italia</span></li>
+          </ul>
+        </div>
+        <a class="footer__card" href="zaino-trasferta.html">
+          <img src="assets/img/zaino-verde.png" alt="" loading="lazy">
+          <span>Zaino Trasferta · 79 €</span>
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Blari. Tutti i diritti riservati.</p>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Cookie</a></li>
+          <li><a href="#">Termini</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

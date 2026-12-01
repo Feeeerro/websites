@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrello | Ivana Martino Parrucchieri & Boutique</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#6b1f2a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-world="home">
+<main id="main">
+  <div class="container">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="shop.html">Shop</a><span aria-hidden="true">/</span><span>Carrello</span></nav>
+      <h1>Il tuo carrello</h1>
+    </header>
+    <div id="view"></div>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const view = $("#view");
+  let coupon = store.get("im_coupon", null);
+
+  const lines = () => Cart.items().map(i => ({ ...i, p: findProduct(i.id) })).filter(l => l.p);
+  function totals() {
+    const ls = lines();
+    const sub = ls.reduce((s, l) => s + l.p.price * l.qty, 0);
+    const discountable = ls.filter(l => !l.p.gift).reduce((s, l) => s + l.p.price * l.qty, 0);
+    const disc = coupon ? Math.round(discountable * SITE.coupon.pct) / 100 : 0;
+    return { sub, disc, tot: sub - disc };
+  }
+
+  function render() {
+    const ls = lines();
+    if (!ls.length) {
+      view.innerHTML = `<div class="empty-state"><h2>Il carrello è vuoto</h2><p>Scopri i prodotti per capelli e la collezione della boutique.</p>
+        <a class="btn btn-primary" href="shop.html?reparto=capelli">Shop capelli</a> <a class="btn btn-outline" href="shop.html?reparto=boutique">Shop boutique</a></div>`;
+      return;
+    }
+    const t = totals();
+    view.innerHTML = `
+    <ol class="steps" aria-label="Passaggi"><li class="on" data-n="1">Carrello</li><li class="on" data-n="2">Dati e pagamento</li><li data-n="3">Conferma</li></ol>
+    <div class="cart-layout">
+      <div>
+        <ul aria-label="Articoli nel carrello">${ls.map((l, k) => `<li class="cart-item">
+          <img src="${img(l.p.img, 240)}" alt="" width="92" height="104">
+          <div><h3>${l.p.gift ? esc(l.p.name) : `<a href="prodotto.html?id=${l.p.id}">${esc(l.p.name)}</a>`}</h3>
+            <p class="sub">${l.p.cat}${l.size ? ` · Taglia ${l.size}` : ""}${l.p.gift ? " · Valida in salone e boutique" : ""}</p>
+            <button class="remove" data-rm="${k}" aria-label="Rimuovi ${esc(l.p.name)}">Rimuovi</button></div>
+          <div class="right"><span class="price">${euro(l.p.price * l.qty)}</span>
+            <div class="qty" role="group" aria-label="Quantità di ${esc(l.p.name)}"><button type="button" data-q="${k}" data-d="-1" aria-label="Diminuisci">−</button><output>${l.qty}</output><button type="button" data-q="${k}" data-d="1" aria-label="Aumenta">+</button></div></div>
+        </li>`).join("")}</ul>
+        <div class="pickup">${icon("store")}<div><b>Ritiro in negozio — gratuito</b><br>${SITE.address}. Ti avvisiamo via email o telefono quando l'ordine è pronto, di solito entro 24 ore lavorative.</div></div>
+      </div>
+
+      <form class="box" id="checkout" novalidate>
+        <h2>Riepilogo</h2>
+        <label class="sr-only" for="coupon">Codice sconto</label>
+        <div class="coupon"><input id="coupon" placeholder="Codice sconto" value="${coupon || ""}" autocomplete="off"><button type="button" class="btn btn-outline" id="apply">Applica</button></div>
+        <p class="msg ${coupon ? "ok" : ""}" id="coupon-msg" role="status">${coupon ? `Codice ${coupon} applicato: −${SITE.coupon.pct}% (gift card escluse).` : ""}</p>
+        <div class="totals">
+          <div><span>Subtotale</span><span>${euro(t.sub)}</span></div>
+          ${t.disc ? `<div class="disc"><span>Sconto ${coupon}</span><span>−${euro(t.disc)}</span></div>` : ""}
+          <div><span>Ritiro in negozio</span><span>Gratis</span></div>
+          <div class="tot"><span>Totale</span><span>${euro(t.tot)}</span></div>
+        </div>
+
+        <h2 style="margin-top:26px">I tuoi dati</h2>
+        <div class="field"><label for="c-name">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="c-name" autocomplete="name" required aria-describedby="c-name-err"><span class="err" id="c-name-err" role="alert"></span></div>
+        <div class="field"><label for="c-email">Email <span class="req" aria-hidden="true">*</span></label><input id="c-email" type="email" autocomplete="email" required aria-describedby="c-email-err"><span class="err" id="c-email-err" role="alert"></span></div>
+        <div class="field"><label for="c-phone">Telefono <span class="req" aria-hidden="true">*</span></label><input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="c-phone-err"><span class="err" id="c-phone-err" role="alert"></span></div>
+
+        <h2 style="margin-top:26px">Pagamento</h2>
+        <fieldset class="pay-opts"><legend class="sr-only">Metodo di pagamento</legend>
+          <label><input type="radio" name="pay" value="Carta" checked><span><b>Carta di credito o debito</b><small>Visa, Mastercard, Maestro</small></span></label>
+          <label><input type="radio" name="pay" value="PayPal"><span><b>PayPal</b><small>Paghi con il tuo conto PayPal</small></span></label>
+        </fieldset>
+        <p class="note">Dopo la conferma vieni reindirizzata alla pagina di pagamento sicura. In questa demo il pagamento è simulato: non viene addebitato nulla.</p>
+        <button class="btn btn-primary btn-block" style="margin-top:18px" type="submit">Conferma e paga ${euro(t.tot)}</button>
+      </form>
+    </div>`;
+  }
+
+  view.addEventListener("click", e => {
+    const items = Cart.items();
+    const rm = e.target.closest("[data-rm]"), q = e.target.closest("[data-q]");
+    if (rm) {
+      const [gone] = items.splice(+rm.dataset.rm, 1); Cart.save(items); render();
+      toast(`${findProduct(gone.id).name} rimosso`);
+    } else if (q) {
+      const it = items[+q.dataset.q]; it.qty = Math.min(9, Math.max(1, it.qty + Number(q.dataset.d))); Cart.save(items); render();
+      $(`[data-q="${q.dataset.q}"][data-d="${q.dataset.d}"]`)?.focus();
+    } else if (e.target.closest("#apply")) {
+      const v = $("#coupon").value.trim().toUpperCase();
+      if (v === SITE.coupon.code) { coupon = v; store.set("im_coupon", v); render(); }
+      else { coupon = null; store.set("im_coupon", null); render(); const m = $("#coupon-msg"); m.className = "msg ko"; m.textContent = v ? "Codice non valido. Controlla di averlo scritto correttamente." : "Inserisci un codice sconto."; $("#coupon").value = v; }
+    }
+  });
+
+  const rules = {
+    "c-name": v => v.trim().length >= 2 || "Inserisci nome e cognome.",
+    "c-email": v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Inserisci un'email valida: ci serve per la conferma d'ordine.",
+    "c-phone": v => /^[+\d][\d\s]{7,14}$/.test(v.trim()) || "Inserisci un numero valido, ad esempio 340 123 4567."
+  };
+  function validate(id) {
+    const input = $("#" + id), res = rules[id](input.value), field = input.closest(".field");
+    field.classList.toggle("invalid", res !== true);
+    $(".err", field).textContent = res === true ? "" : res;
+    input.setAttribute("aria-invalid", res !== true);
+    return res === true;
+  }
+  view.addEventListener("focusout", e => { if (rules[e.target.id]) validate(e.target.id); });
+  view.addEventListener("submit", e => {
+    if (e.target.id !== "checkout") return;
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !validate(id));
+    if (bad.length) { $("#" + bad[0]).focus(); return; }
+    const btn = $("button[type=submit]", e.target), t = totals();
+    const pay = $('input[name="pay"]:checked').value, email = $("#c-email").value.trim(), n = lines().reduce((s, l) => s + l.qty, 0);
+    btn.disabled = true; btn.textContent = "Pagamento in corso…";
+    setTimeout(() => {
+      const code = "IM" + String(Date.now()).slice(-6);
+      Cart.save([]); store.set("im_coupon", null);
+      view.innerHTML = `<ol class="steps" aria-label="Passaggi"><li class="on" data-n="1">Carrello</li><li class="on" data-n="2">Dati e pagamento</li><li class="on" data-n="3">Conferma</li></ol>
+        <div class="box center" style="max-width:640px;margin-inline:auto" tabindex="-1" id="ok">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 16px">${icon("check").replace("<svg", '<svg width="30" height="30"')}</div>
+          <h2>Grazie, ordine ricevuto!</h2>
+          <p style="color:var(--muted)">Ordine <b>${code}</b> · ${n} ${n === 1 ? "articolo" : "articoli"} · ${euro(t.tot)} pagati con ${pay}.<br>Abbiamo inviato la conferma a <b>${esc(email)}</b>.</p>
+          <div class="pickup" style="text-align:left">${icon("store")}<div><b>Ritiro in negozio</b><br>${SITE.address}. Ti avvisiamo appena l'ordine è pronto.</div></div>
+          <p style="margin-top:22px"><a class="btn btn-primary" href="index.html">Torna alla home</a> <a class="btn btn-outline" href="salone.html#prenota">Prenota un appuntamento</a></p>
+          <p class="note">Demo: nessun pagamento reale è stato effettuato e nessuna email è stata inviata.</p>
+        </div>`;
+      $("#ok").focus(); scrollTo({ top: 0 });
+    }, 900);
+  });
+
+  render();
+</script>
+</body>
+</html>

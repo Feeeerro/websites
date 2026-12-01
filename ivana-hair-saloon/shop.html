@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop online: prodotti per capelli e abbigliamento donna | Ivana Martino Chieti</title>
+  <meta name="description" content="Acquista online i prodotti professionali per capelli e i capi della boutique Ivana Martino. Pagamento con carta o PayPal e ritiro gratuito in negozio a Chieti.">
+  <meta name="theme-color" content="#6b1f2a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-world="home">
+<script>
+  // Il tema segue il reparto: capelli → Salone, boutique → Boutique
+  const Q = new URLSearchParams(location.search);
+  const DEPT = ["capelli", "boutique"].includes(Q.get("reparto")) ? Q.get("reparto") : "tutti";
+  document.body.dataset.world = DEPT === "capelli" ? "salone" : DEPT === "boutique" ? "boutique" : "home";
+</script>
+<main id="main">
+  <div class="container">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><span id="crumb">Shop</span></nav>
+      <h1 id="title">Shop</h1>
+      <p class="lead" id="subtitle" style="margin-top:12px"></p>
+    </header>
+
+    <nav class="dept-tabs" aria-label="Reparto">
+      <a href="shop.html" data-d="tutti">Tutto</a>
+      <a href="shop.html?reparto=capelli" data-d="capelli">Capelli</a>
+      <a href="shop.html?reparto=boutique" data-d="boutique">Boutique</a>
+    </nav>
+
+    <div class="toolbar">
+      <div class="tabs" id="cat-tabs" role="group" aria-label="Categoria"></div>
+      <div><label class="sr-only" for="sort">Ordina per</label>
+        <select id="sort"><option value="rel">In evidenza</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option><option value="az">Nome A–Z</option></select></div>
+    </div>
+    <p class="sr-only" id="count" role="status"></p>
+    <div class="grid-4" id="grid"></div>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const COPY = {
+    tutti: ["Shop", "Prodotti per capelli e capi della boutique in un unico carrello. Ritiro gratuito in negozio."],
+    capelli: ["Prodotti per capelli", "Le linee professionali che usiamo in salone, per continuare la cura a casa."],
+    boutique: ["Collezione boutique", "Capi e accessori donna selezionati da Ivana. Ordini online, provi e ritiri in negozio."]
+  };
+  $("#title").textContent = $("#crumb").textContent = COPY[DEPT][0];
+  $("#subtitle").textContent = COPY[DEPT][1];
+  $$(".dept-tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.d === DEPT));
+
+  let cat = Q.get("cat") || "Tutte";
+  const base = PRODUCTS.filter(p => DEPT === "tutti" || p.dept === DEPT);
+  const cats = ["Tutte", ...new Set(base.map(p => p.cat))];
+  if (!cats.includes(cat)) cat = "Tutte";
+
+  function render() {
+    $("#cat-tabs").innerHTML = cats.map(c => `<button class="tab" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    let list = base.filter(p => cat === "Tutte" || p.cat === cat);
+    const s = $("#sort").value;
+    if (s === "asc") list.sort((a, b) => a.price - b.price);
+    if (s === "desc") list.sort((a, b) => b.price - a.price);
+    if (s === "az") list.sort((a, b) => a.name.localeCompare(b.name, "it"));
+    $("#grid").innerHTML = list.map(productCard).join("");
+    $("#count").textContent = `${list.length} prodotti`;
+    observeReveal();
+  }
+  $("#cat-tabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    cat = b.dataset.c; render();
+    $$("#cat-tabs .tab").find(t => t.dataset.c === cat)?.focus();
+  });
+  $("#sort").addEventListener("change", render);
+  render();
+</script>
+</body>
+</html>

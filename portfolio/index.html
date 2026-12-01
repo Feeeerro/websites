@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roberto Ferrari · Web Developer freelance</title>
+  <meta name="description" content="Roberto Ferrari, web developer freelance a Chieti: siti web, web app e piattaforme su misura, dall'idea alla messa online.">
+  <meta name="theme-color" content="#F4EDE4">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roberto Ferrari · Web Developer freelance">
+  <meta property="og:description" content="Siti web, web app e piattaforme su misura, dall'idea alla messa online.">
+  <meta property="og:image" content="assets/img/portrait.webp?v=5">
+
+  <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/img/portrait.webp?v=5" type="image/webp">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Nasconde gli elementi dell'intro finché le animazioni non partono (max 4s di sicurezza)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('anim-pending');
+        setTimeout(function () { d.classList.remove('anim-pending'); }, 4000);
+      }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Vai al contenuto</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <a class="header__brand" href="#top">roberto ferrari</a>
+
+    <nav class="header__nav" aria-label="Principale" data-i18n-attr="aria-label:nav.label">
+      <a href="#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="#competenze" data-i18n="nav.skills">Competenze</a>
+      <a href="#chi-sono" data-i18n="nav.about">Chi sono</a>
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:lang.label">
+        <button class="lang__btn" type="button" data-lang="it" aria-pressed="true">IT</button>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="pill" href="#contatti"><span data-i18n="nav.contact">Contattami</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Apri menu" data-i18n-attr="aria-label:nav.open">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile a tutto schermo -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu" data-i18n-attr="aria-label:nav.menu">
+      <a href="#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="#competenze" data-i18n="nav.skills">Competenze</a>
+      <a href="#chi-sono" data-i18n="nav.about">Chi sono</a>
+      <a href="#contatti" data-i18n="nav.contact">Contattami</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="hero__blob" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <figure class="hero__photo">
+        <img src="assets/img/portrait.webp?v=5" width="727" height="1392" fetchpriority="high"
+             alt="Ritratto di Roberto Ferrari sorridente con camicia di lino azzurra" data-i18n-attr="alt:hero.photoAlt">
+      </figure>
+
+      <div class="hero__intro">
+        <p class="hero__lead" data-anim="intro"><span data-i18n="hero.lead1">Codice pulito, prodotti che funzionano.</span><br>
+          <span data-i18n="hero.lead2">Per startup, attività e brand che vogliono crescere online.</span></p>
+        <p class="hero__lead hero__lead--sub" data-anim="intro" data-i18n="hero.lead3">Sviluppo siti web, web app e piattaforme su misura: dall'idea alla messa online, con attenzione a performance, accessibilità e dettagli.</p>
+        <div class="hero__links" data-anim="intro">
+          <a class="arrow-link" href="#progetti"><span data-i18n="hero.cta1">Guarda i progetti</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+          <a class="arrow-link" href="docs/cv_roberto_ferrari.pdf" target="_blank" rel="noopener"><span data-i18n="hero.cta2">Curriculum</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="label-row" data-anim="intro">
+          <span data-i18n="hero.label">Web developer freelance · Chieti, Italia</span>
+          <span class="label-row__right" data-i18n="hero.scroll">Scorri</span>
+        </div>
+        <h1 class="giant-name" aria-label="Roberto Ferrari"><span class="giant-name__text" data-split="chars" aria-hidden="true">roberto ferrari</span></h1>
+      </div>
+
+      <!-- Transizione a strisce verso la sezione scura -->
+      <div class="blinds" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= FRASI ================= -->
+    <section class="statements" aria-label="Il mio approccio" data-i18n-attr="aria-label:statements.label">
+      <div class="statement statement--light" data-theme="dark">
+        <p data-split="words" data-i18n="statements.s1">Un buon software non si nota. Semplicemente funziona.</p>
+      </div>
+      <div class="statement statement--light" data-theme="dark">
+        <p data-split="words" data-i18n="statements.s2">Dietro ogni interfaccia veloce c'è codice pulito, testato e pensato per durare.</p>
+      </div>
+      <div class="statement statement--dark">
+        <p data-split="words" data-i18n="statements.s3">Trasformo idee in prodotti digitali. Dal primo commit alla messa online.</p>
+      </div>
+    </section>
+
+    <!-- ================= PROGETTI ================= -->
+    <section class="works" id="progetti" aria-labelledby="works-title">
+      <div class="section-head">
+        <h2 class="section-head__title" id="works-title" data-i18n="projects.title">Lavori recenti</h2>
+        <span class="section-head__count">(08)</span>
+      </div>
+
+      <div class="works__list">
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/aip-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Home page del sito della conferenza AIP su desktop" data-i18n-attr="alt:projects.a0">
+              <img class="work__phone" src="assets/img/projects/aip-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">01</span><span class="work__year">2026</span></div>
+            <h3 class="work__title">Advances in Pneumology</h3>
+            <p class="work__desc" data-i18n="projects.p0">Sito della conferenza medica internazionale AIP, che seguo dalle richieste del comitato organizzatore fino alla produzione: iscrizioni online per circa 150 partecipanti, invio di circa 50 abstract, script Python per importare i dati e generare i documenti PDF del congresso.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>WordPress</li><li>Python</li><li>SQL</li><li>ReportLab</li>
+            </ul>
+            <div class="work__links">
+              <a class="arrow-link" href="https://pneumology.eu/" target="_blank" rel="noopener"><span data-i18n="projects.live">Visita il sito</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/ivana-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Home page della proposta di sito per Ivana Parrucchieri &amp; Boutique su desktop" data-i18n-attr="alt:projects.a4">
+              <img class="work__phone" src="assets/img/projects/ivana-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">02</span><span class="work__year">2026</span><span class="work__tag" title="Proposta non commissionata" data-i18n="projects.concept" data-i18n-attr="title:projects.conceptTitle">Concept</span></div>
+            <h3 class="work__title">Ivana Parrucchieri &amp; Boutique</h3>
+            <p class="work__desc" data-i18n="projects.p4">Proposta di sito, non commissionata, per un salone di parrucchieri con boutique di abbigliamento: prenotazione online degli appuntamenti, negozio con carrello e gift card.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame work__frame--code">
+              <figure class="code-window" aria-hidden="true">
+                <div class="code-window__bar"><i></i><i></i><i></i><span>rating.py</span></div>
+<pre><code><span class="c"># 0-100 rating per role, recent seasons weigh more</span>
+<span class="k">def</span> <span class="f">player_rating</span>(stats, role, seasons):
+    pct = <span class="f">percentile_by_role</span>(stats, role)
+    weights = [DECAY ** age <span class="k">for</span> age <span class="k">in</span> seasons]
+    score = <span class="f">weighted_mean</span>(pct, weights)
+    score = <span class="f">shrink</span>(score, n=<span class="f">len</span>(seasons), prior=<span class="n">0.5</span>)
+    <span class="k">return</span> <span class="f">round</span>(score * <span class="n">100</span>)
+
+<span class="c"># 162 teams · 9 groups · since 2014/15</span></code></pre>
+              </figure>
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">03</span><span class="work__year">2026</span></div>
+            <h3 class="work__title">Football Scouting</h3>
+            <p class="work__desc" data-i18n="projects.p8">Scraper che raccoglie i dati di giocatori e squadre di tutta la Serie D, 162 squadre dal 2014/15, e un modello che assegna a ogni calciatore un punteggio da 0 a 100 in base al ruolo, dando più peso alle stagioni recenti.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>Python</li><li>Playwright</li><li>SQLite</li>
+            </ul>
+            <div class="work__links">
+              <a class="arrow-link" href="https://github.com/Feeeerro/football-grassroots-analytics" target="_blank" rel="noopener"><span data-i18n="projects.github">Codice su GitHub</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/farmacia-dei-sani-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Home page della proposta di sito per Farmacia dei Sani su desktop" data-i18n-attr="alt:projects.a2">
+              <img class="work__phone" src="assets/img/projects/farmacia-dei-sani-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">04</span><span class="work__year">2026</span><span class="work__tag" title="Proposta non commissionata" data-i18n="projects.concept" data-i18n-attr="title:projects.conceptTitle">Concept</span></div>
+            <h3 class="work__title">Farmacia dei Sani</h3>
+            <p class="work__desc" data-i18n="projects.p2">Proposta di sito, non commissionata, per un pub di Chieti: menù con allergeni, prenotazioni via email e WhatsApp, ordinazioni dal tavolo con QR code e un'area riservata per lo staff.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>PHP</li><li>SQLite</li><li>JavaScript</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/blari-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Home page del sito Blari su desktop" data-i18n-attr="alt:projects.a3">
+              <img class="work__phone" src="assets/img/projects/blari-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">05</span><span class="work__year">2026</span></div>
+            <h3 class="work__title">Blari</h3>
+            <p class="work__desc" data-i18n="projects.p3">Sito vetrina per un brand di zaini e borse con vano scarpe separato: collezione con filtri, scheda prodotto con anteprima della personalizzazione e pre-ordini via WhatsApp.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/thetis-rehab-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Home page del sito Thetis Rehab su desktop" data-i18n-attr="alt:projects.a5">
+              <img class="work__phone" src="assets/img/projects/thetis-rehab-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">06</span><span class="work__year">2026</span></div>
+            <h3 class="work__title">Thetis Rehab</h3>
+            <p class="work__desc" data-i18n="projects.p5">Sito per uno studio di fisioterapia a Chieti: una pagina per ogni trattamento e per ogni operatore, blog e modulo di prenotazione che invia la richiesta via email.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/yourownwallet-campaigns-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Pagina delle campagne di YourOwnWallet su desktop" data-i18n-attr="alt:projects.a1">
+              <img class="work__phone" src="assets/img/projects/yourownwallet-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">07</span><span class="work__year">2025</span></div>
+            <h3 class="work__title">YourOwnWallet</h3>
+            <p class="work__desc" data-i18n="projects.p1">Piattaforma di crowdfunding decentralizzata: le startup creano campagne, tre giudici le approvano e gli investitori le finanziano direttamente tramite smart contract, con prelievi e rimborsi automatici on-chain.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>React</li><li>Django</li><li>Solidity</li><li>PostgreSQL</li><li>Docker</li>
+            </ul>
+            <div class="work__links">
+              <a class="arrow-link" href="https://github.com/Feeeerro/YourOwnWallet---decentralized-crowdfunding-platform-for-startups" target="_blank" rel="noopener"><span data-i18n="projects.github">Codice su GitHub</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work__media">
+            <div class="work__frame">
+              <img class="work__desktop" src="assets/img/projects/mirmax-desktop.webp" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="Home page del sito Mirmax su desktop" data-i18n-attr="alt:projects.a7">
+              <img class="work__phone" src="assets/img/projects/mirmax-mobile.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="work__info">
+            <div class="work__meta"><span class="work__num">08</span><span class="work__year">2020</span></div>
+            <h3 class="work__title">Mirmax SA</h3>
+            <p class="work__desc" data-i18n="projects.p7">Sito aziendale per un'azienda svizzera, progettato e sviluppato da zero: responsive, veloce e aggiornabile in autonomia dal cliente grazie a WordPress.</p>
+            <ul class="chips" aria-label="Tecnologie" data-i18n-attr="aria-label:projects.tags">
+              <li>WordPress</li><li>Bootstrap</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <div class="work__links">
+              <a class="arrow-link" href="https://mirmax.ch/" target="_blank" rel="noopener"><span data-i18n="projects.live">Visita il sito</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= COMPETENZE ================= -->
+    <section class="skills" id="competenze" aria-labelledby="skills-title" data-theme="dark">
+      <div class="section-head section-head--dark">
+        <h2 class="section-head__title" id="skills-title" data-i18n="skills.title">Cosa posso fare per te</h2>
+      </div>
+
+      <div class="skills__grid">
+        <div class="skills__panel" aria-live="polite">
+          <div class="skill-card is-active" data-skill="0">
+            <span class="skill-card__label">Stack</span>
+            <ul class="chips chips--dark"><li>React</li><li>Next.js</li><li>JavaScript</li><li>Tailwind CSS</li><li>Bootstrap</li><li>HTML</li><li>CSS</li></ul>
+            <p class="skill-card__text" data-i18n="skills.d1">Interfacce veloci, responsive e accessibili, curate fino all'ultimo pixel.</p>
+          </div>
+          <div class="skill-card" data-skill="1">
+            <span class="skill-card__label">Stack</span>
+            <ul class="chips chips--dark"><li>Python</li><li>Django</li><li>Django REST</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>JWT</li></ul>
+            <p class="skill-card__text" data-i18n="skills.d2">API, database e logica lato server solidi, sicuri e facili da far crescere.</p>
+          </div>
+          <div class="skill-card" data-skill="2">
+            <span class="skill-card__label">Stack</span>
+            <ul class="chips chips--dark"><li>WordPress</li><li>Elementor</li><li>FluentForms</li><li>MailPoet</li></ul>
+            <p class="skill-card__text" data-i18n="skills.d3">Siti che gestisci in autonomia, con moduli di iscrizione, pagamenti e newsletter già pronti.</p>
+          </div>
+          <div class="skill-card" data-skill="3">
+            <span class="skill-card__label">Stack</span>
+            <ul class="chips chips--dark"><li>Python</li><li>Playwright</li><li>BeautifulSoup</li><li>SQLite</li><li>ReportLab</li></ul>
+            <p class="skill-card__text" data-i18n="skills.d4">Script che raccolgono dati, importano archivi e generano documenti PDF al posto tuo.</p>
+          </div>
+          <div class="skill-card" data-skill="4">
+            <span class="skill-card__label">Stack</span>
+            <ul class="chips chips--dark"><li>Solidity</li><li>Hardhat</li><li>Ganache</li><li>ethers.js</li><li>Web3.py</li></ul>
+            <p class="skill-card__text" data-i18n="skills.d5">Smart contract e applicazioni decentralizzate, con pagamenti e regole automatiche on-chain.</p>
+          </div>
+        </div>
+
+        <ul class="skills__list">
+          <li><button class="skill" type="button" data-skill="0" aria-pressed="true"><span data-i18n="skills.s1">Sviluppo Frontend</span></button></li>
+          <li><button class="skill" type="button" data-skill="1" aria-pressed="false"><span data-i18n="skills.s2">Backend &amp; API</span></button></li>
+          <li><button class="skill" type="button" data-skill="2" aria-pressed="false"><span data-i18n="skills.s3">WordPress &amp; CMS</span></button></li>
+          <li><button class="skill" type="button" data-skill="3" aria-pressed="false"><span data-i18n="skills.s4">Dati &amp; Automazioni</span></button></li>
+          <li><button class="skill" type="button" data-skill="4" aria-pressed="false"><span data-i18n="skills.s5">Web3 &amp; Smart Contract</span></button></li>
+        </ul>
+      </div>
+
+      <div class="skills__note">
+        <p data-i18n="skills.note1">Un solo interlocutore per tutto il progetto: niente passaggi di mano, niente informazioni perse tra un fornitore e l'altro.</p>
+        <p data-i18n="skills.note2">Dall'analisi iniziale al supporto dopo il lancio, ogni fase ha un solo obiettivo: un prodotto che funziona e lavora per te.</p>
+      </div>
+    </section>
+
+    <!-- ================= CHI SONO ================= -->
+    <section class="about" id="chi-sono" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 class="section-head__title" id="about-title" data-i18n="about.title">Chi sono</h2>
+      </div>
+      <div class="about__grid">
+        <p class="about__intro" data-anim="fade" data-i18n="about.intro">Sono uno sviluppatore che ama costruire cose che le persone usano davvero.</p>
+        <div class="about__body" data-anim="fade">
+          <p data-i18n="about.bio">Lavoro su tutto il ciclo di un progetto, dall'interfaccia al back-end fino alla messa online. Mi piacciono il codice leggibile, le interfacce semplici e i problemi difficili da risolvere bene.</p>
+          <a class="arrow-link" href="docs/cv_roberto_ferrari.pdf" target="_blank" rel="noopener"><span data-i18n="about.cv">Scarica il curriculum</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+      <dl class="stats">
+        <div class="stat" data-anim="fade">
+          <dt data-i18n="about.stat1">Progetti nel portfolio</dt>
+          <dd>8</dd>
+        </div>
+        <div class="stat" data-anim="fade">
+          <dt data-i18n="about.stat2">Scrivo codice dal</dt>
+          <dd>2018</dd>
+        </div>
+        <div class="stat" data-anim="fade">
+          <dt data-i18n="about.stat3">Presenze tra Serie C e D</dt>
+          <dd>150<span>+</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= CONTATTI ================= -->
+    <section class="contact" id="contatti" aria-labelledby="contact-title" data-theme="dark">
+      <div class="contact__grid">
+        <h2 class="contact__title" id="contact-title">
+          <span data-i18n="contact.title1">Hai un progetto?</span>
+          <span class="contact__title-muted" data-i18n="contact.title2">Parliamone.</span>
+        </h2>
+
+        <form class="form" id="contact-form" action="https://formspree.io/f/mzerwkpe" method="POST" novalidate>
+          <div class="field">
+            <label class="field__label" for="f-name" data-i18n="contact.name">Nome</label>
+            <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" data-i18n="contact.errName" hidden>Inserisci il tuo nome.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-email" data-i18n="contact.email">Email</label>
+            <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" data-i18n="contact.errEmail" hidden>Inserisci un indirizzo email valido, ad esempio nome@dominio.it.</p>
+          </div>
+          <div class="field field--full">
+            <label class="field__label" for="f-message" data-i18n="contact.message">Messaggio</label>
+            <textarea class="field__input field__input--area" id="f-message" name="message" rows="3" required aria-describedby="f-message-err"></textarea>
+            <p class="field__error" id="f-message-err" data-i18n="contact.errMessage" hidden>Scrivi due righe sul tuo progetto.</p>
+          </div>
+          <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form__footer field--full">
+            <button class="pill pill--light" type="submit">
+              <span class="pill__spinner" aria-hidden="true"></span>
+              <span data-i18n="contact.submit">Invia messaggio</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__cols">
+      <div class="footer__col">
+        <p class="footer__label" data-i18n="footer.nav">Navigazione</p>
+        <a href="#progetti" data-i18n="nav.projects">Progetti</a>
+        <a href="#competenze" data-i18n="nav.skills">Competenze</a>
+        <a href="#chi-sono" data-i18n="nav.about">Chi sono</a>
+        <a class="footer__top" href="#top"><span data-i18n="footer.top">Torna su</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Social</p>
+        <a href="https://www.linkedin.com/in/roberto-ferrari44" target="_blank" rel="noopener">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="https://github.com/Feeeerro" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label" data-i18n="footer.contact">Contatti</p>
+        <a href="#contatti"><span data-i18n="footer.write">Scrivimi</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="docs/cv_roberto_ferrari.pdf" target="_blank" rel="noopener"><span data-i18n="footer.cv">Curriculum</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer__meta">
+      <span>© <span id="year">2026</span> Roberto Ferrari</span>
+      <span data-i18n="footer.made">Progettato e sviluppato da me</span>
+    </div>
+
+    <p class="giant-name giant-name--footer" aria-hidden="true"><span class="giant-name__text" data-split="chars">roberto ferrari</span></p>
+  </footer>
+
+  <!-- Librerie di animazione (gratuite): GSAP + ScrollTrigger e Lenis per lo scroll morbido -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
+  <script src="assets/js/i18n.js?v=7" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
+</body>
+</html>

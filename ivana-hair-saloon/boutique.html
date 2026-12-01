@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique abbigliamento donna a Chieti | Ivana Martino Boutique</title>
+  <meta name="description" content="Boutique di abbigliamento donna a Chieti: cappotti, abiti, maglieria, borse e accessori selezionati da Ivana Martino. Acquista online e ritira gratis in negozio in Viale Abruzzo 55.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Ivana Martino Boutique — abbigliamento donna a Chieti">
+  <meta property="og:description" content="Capi e accessori selezionati, da ordinare online e ritirare in negozio.">
+  <meta name="theme-color" content="#8f5527">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ClothingStore","name":"Ivana Martino Parrucchieri & Boutique",
+   "address":{"@type":"PostalAddress","streetAddress":"Viale Abruzzo 55","postalCode":"66100","addressLocality":"Chieti","addressRegion":"CH","addressCountry":"IT"},
+   "telephone":"+393408839178","priceRange":"€€",
+   "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"72"}}
+  </script>
+</head>
+<body data-world="boutique">
+<main id="main">
+  <div class="container">
+    <section class="hero-boutique">
+      <div>
+        <span class="chip" id="chip"></span>
+        <h1>Eleganza di tutti i giorni, scelta con cura</h1>
+        <p class="sub">Capispalla, abiti, maglieria e accessori selezionati uno a uno da Ivana. Li ordini online e li ritiri in boutique, a Chieti.</p>
+        <a class="btn btn-outline" href="shop.html?reparto=boutique">Esplora la collezione</a>
+        <div class="hb-stats">
+          <div><b id="st-rating"></b><span>su 5 su Google</span></div>
+          <div><b>0 €</b><span>ritiro in negozio</span></div>
+        </div>
+      </div>
+      <div class="hb-photo">
+        <img id="hero-img" alt="Modella con cappotto lungo dai toni neutri" width="800" height="1067" fetchpriority="high">
+        <a class="seal" href="#newsletter-box"><span>Benvenuta<b>−10%</b>primo ordine</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="section tight" id="categorie" aria-labelledby="cat-h">
+    <div class="container">
+      <h2 id="cat-h" class="sr-only">Categorie</h2>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <section class="section tight" id="novita" aria-labelledby="feat-h">
+    <div class="container">
+      <div class="head-center">
+        <h2 id="feat-h">In vetrina</h2>
+        <div class="rule" id="rule-1"></div>
+        <div class="tabs" id="feat-tabs" style="justify-content:center;margin:22px 0 0" role="group" aria-label="Filtra la vetrina"></div>
+      </div>
+      <div class="grid-4" id="feat-grid" aria-live="polite"></div>
+      <p class="center" style="margin-top:36px"><a class="btn btn-outline" href="shop.html?reparto=boutique">Vedi tutti i prodotti</a></p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface)" aria-labelledby="why-h">
+    <div class="container">
+      <div class="head-center">
+        <h2 id="why-h">Perché scegliere la boutique</h2>
+        <p class="lead">Pochi capi, scelti bene, e qualcuno che ti aiuta a indossarli.</p>
+        <div class="rule" id="rule-2"></div>
+      </div>
+      <div class="feat-grid" id="feat-cards"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rev-h">
+    <div class="container">
+      <div class="head-center">
+        <h2 id="rev-h">Cosa dicono le clienti</h2>
+        <p class="lead">Recensioni reali dalla nostra scheda Google.</p>
+        <div style="margin-top:18px" id="g-sum"></div>
+      </div>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <section class="section tight" id="newsletter-box" aria-labelledby="promo-h">
+    <div class="container promo">
+      <div class="promo-box">
+        <span class="eyebrow">Newsletter</span>
+        <h2 id="promo-h">Il <em>10%</em> di sconto sul primo ordine</h2>
+        <p>Iscriviti per ricevere il codice di benvenuto e sapere per prima quando arrivano i nuovi capi.</p>
+        <div id="promo-form"></div>
+      </div>
+      <img id="promo-img" alt="Confezione regalo con nastro rosa" loading="lazy" width="800" height="720">
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gift-h">
+    <div class="container head-row" style="margin-bottom:0;align-items:center">
+      <div><span class="eyebrow">Gift card</span><h2 id="gift-h">Regala una scelta</h2><p class="lead">Da 25 a 150 €, valida in boutique e in salone.</p></div>
+      <a class="btn btn-primary" href="gift-card.html">Scegli la gift card</a>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  $("#chip").innerHTML = `${icon("sparkles")} Nuova collezione autunno-inverno`;
+  $("#hero-img").src = img(IMG.heroBoutique, 800);
+  $("#promo-img").src = img(IMG.gift, 800);
+  $("#st-rating").textContent = SITE.rating;
+  $("#rule-1").innerHTML = $("#rule-2").innerHTML = icon("hanger").replace("<svg", '<svg width="22" height="22"');
+  $("#promo-form").innerHTML = newsletterForm("nl-promo");
+
+  const first = cat => PRODUCTS.find(p => p.dept === "boutique" && p.cat === cat);
+  const tile = (cat, label, w) => `<a class="tile" href="shop.html?reparto=boutique&cat=${encodeURIComponent(cat)}"><img src="${img(first(cat).img, w)}" alt="" loading="lazy"><span>${label} ${icon("arrow")}</span></a>`;
+  $("#bento").innerHTML = `<a class="tile" href="shop.html?reparto=boutique&cat=Abiti"><img src="${img("1764179690182-79465d8d4161", 800)}" alt="" loading="lazy"><span>Abiti ${icon("arrow")}</span></a>
+    <div class="right">${tile("Capispalla", "Capispalla", 1000)}${tile("Maglieria", "Maglieria", 600)}${tile("Borse", "Borse", 600)}</div>`;
+
+  const FILTERS = [["Novità", p => p.tag === "Novità"], ["Più amati", p => p.tag === "Più amato"], ["Borse & accessori", p => ["Borse", "Accessori"].includes(p.cat)]];
+  const tabs = $("#feat-tabs");
+  function showFeat(i) {
+    tabs.innerHTML = FILTERS.map(([l], k) => `<button class="tab" aria-pressed="${k === i}" data-i="${k}">${l}</button>`).join("");
+    $("#feat-grid").innerHTML = PRODUCTS.filter(p => p.dept === "boutique").filter(FILTERS[i][1]).slice(0, 4).map(productCard).join("");
+    observeReveal();
+  }
+  showFeat(0);
+  tabs.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { showFeat(+b.dataset.i); $(`[data-i="${b.dataset.i}"]`, tabs).focus(); } });
+
+  const FEATS = [
+    ["sparkles", "Selezione curata", "Ogni capo è scelto da Ivana per tessuto, vestibilità e durata nel tempo."],
+    ["users", "Consulenza di stile", "In negozio ti aiutiamo a trovare taglia, colore e abbinamenti giusti per te."],
+    ["store", "Ritiro in boutique", "Ordini online quando vuoi e ritiri gratis in Viale Abruzzo, provando il capo sul posto."],
+    ["card", "Pagamenti sicuri", "Paghi con carta o PayPal, in pochi passaggi."]
+  ];
+  $("#feat-cards").innerHTML = FEATS.map(([i, t, d]) => `<div class="feat reveal">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join("");
+  $("#g-sum").innerHTML = googleSummary();
+  renderReviews("#reviews", 3, 2);
+</script>
+</body>
+</html>

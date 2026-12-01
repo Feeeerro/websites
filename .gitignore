@@ -1,0 +1,51 @@
+# =====================================================================
+#  .gitignore della repository "websites"
+#
+#  Esclude appunti, materiale di lavoro, dati, log e credenziali.
+#  NON esclude nulla che serva a mostrare le pagine: restano online
+#  tutte le pagine (.html/.php), assets/, sito/, site/, i file
+#  .htaccess, robots.txt, sitemap.xml, i manifest e il CV del portfolio.
+# =====================================================================
+
+# --- Sistema operativo -------------------------------------------------
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# --- Editor e strumenti di sviluppo ------------------------------------
+.claude/
+.vscode/
+.idea/
+*.swp
+~$*
+
+# --- Dipendenze e cache locali -----------------------------------------
+node_modules/
+.cache/
+
+# --- Segreti e configurazioni locali -----------------------------------
+.env
+.env.*
+config.local.*
+*.local.php
+
+# --- Dati e log (contengono dati di prova o reali) ---------------------
+# Si escludono solo i file: le cartelle e i loro .htaccess restano.
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# --- Materiale di lavoro: foto originali, screenshot, template ---------
+# Nessuna pagina usa le cartelle media/ dei siti.
+*/media/
+
+# --- Appunti, risposte dei clienti, credenziali di prova ---------------
+*/docs/*
+# ...tranne il CV, linkato dal portfolio
+!portfolio/docs/cv_roberto_ferrari.pdf
+
+# --- Versioni archiviate -----------------------------------------------
+_archivio/

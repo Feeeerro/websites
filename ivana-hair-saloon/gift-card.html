@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift card parrucchiere e boutique a Chieti | Ivana Martino</title>
+  <meta name="description" content="Regala una gift card Ivana Martino: da 25 a 150 €, valida per i servizi del salone e per gli acquisti in boutique a Chieti. Acquisto online, ritiro in negozio.">
+  <meta name="theme-color" content="#6b1f2a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-world="home">
+<main id="main">
+  <div class="container">
+    <header class="page-head">
+      <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Gift card</span></nav>
+    </header>
+    <div class="gift-wrap">
+      <div class="gift-card" aria-hidden="true">
+        <div class="logo" style="color:#fff" id="gc-logo"></div>
+        <div><small>Gift card</small><div class="amount" id="gc-amount">50 €</div></div>
+      </div>
+      <div>
+        <span class="eyebrow">Gift card</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem)">Regala bellezza e stile</h1>
+        <p class="lead" style="margin:16px 0 26px">Un solo regalo, due mondi: chi la riceve può usarla per un servizio in salone o per un capo in boutique.</p>
+        <fieldset class="sizes amounts" id="amounts"><legend style="font-size:.86rem;font-weight:600;margin-bottom:8px">Scegli l'importo</legend></fieldset>
+        <div class="buy-row"><button class="btn btn-primary" id="add">Aggiungi al carrello</button></div>
+        <ul class="perks" id="perks"></ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  $("#gc-logo").innerHTML = logo();
+  $("#amounts").insertAdjacentHTML("beforeend", GIFT_AMOUNTS.map(a => `<label><input type="radio" name="amount" value="${a}" ${a === 50 ? "checked" : ""}><span>${a} €</span></label>`).join(""));
+  $("#amounts").addEventListener("change", e => { $("#gc-amount").textContent = e.target.value + " €"; });
+  $("#add").onclick = () => Cart.add("gift-" + $('input[name="amount"]:checked').value);
+  $("#perks").innerHTML = `
+    <li>${icon("scissors")} Valida per tutti i servizi del salone</li>
+    <li>${icon("hanger")} Valida per gli acquisti in boutique</li>
+    <li>${icon("store")} Ritiro in negozio in confezione regalo</li>
+    <li>${icon("clock")} Validità 12 mesi dall'acquisto</li>`;
+</script>
+</body>
+</html>
