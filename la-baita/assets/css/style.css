@@ -649,7 +649,7 @@ h3 {
   height: 22px;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 429px) {
   .nav-actions .btn {
     display: none;
   }
@@ -1178,33 +1178,6 @@ body.no-scroll {
 }
 .story-intro__body p {
   color: var(--c-text-muted);
-}
-.rating-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2);
-  border-radius: var(--r-pill);
-  background: var(--c-paper);
-  border: 1px solid var(--c-line);
-  box-shadow: var(--shadow-1);
-  width: fit-content;
-}
-.rating-chip__score {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--c-bark);
-  color: var(--c-amber);
-  font-family: var(--f-display);
-  font-size: 1.15rem;
-}
-.rating-chip small {
-  display: block;
-  color: var(--c-text-muted);
-  font-size: var(--fs-xs);
 }
 @media (min-width: 768px) {
   .story-intro {
